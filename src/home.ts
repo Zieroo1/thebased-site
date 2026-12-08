@@ -74,6 +74,11 @@ async function startHero() {
   if (!document.documentElement.classList.contains("webgl")) return;   // set in <head>; the poster stays
   const { LampView } = await import("./lib/lamp3d");            // lazy chunk: three.js loads after first paint
   const view = new LampView(canvas, { autoRotate: reduced ? 0 : 0.22, frame: { pad: 1.55, yBias: 0.04 } });
+  // full-screen canvas: the lamp stands right of the headline on wide screens, above it on narrow ones
+  const wide = matchMedia("(min-width: 861px)");
+  const place = () => (wide.matches ? view.setScreenCenter(0.66, 0.5) : view.setScreenCenter(0.5, 0.32));
+  wide.addEventListener("change", place);
+  place();
   const callouts = makeCallouts();
 
   let hudOpacity = 0;
@@ -108,18 +113,18 @@ async function startHero() {
     applyLit(manualLight);
   });
 
-  // scroll: 0–8% hold · 8–38% take apart (callouts) · 38–52% hold · 52–66% put together · 60%+ light on
+  // scroll (1.7 screens): 0–4% hold · 4–24% take apart (callouts) · 24–30% hold · 30–42% put together · 38%+ light on
   const ramp = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const onScroll = () => {
     const total = hero.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total));
     bar.style.width = `${p * 100}%`;
-    const apart = ramp(p, 0.08, 0.38) * (1 - ramp(p, 0.52, 0.66));
+    const apart = ramp(p, 0.04, 0.24) * (1 - ramp(p, 0.3, 0.42));
     view.setExplode(apart);
     hudOpacity = ramp(apart, 0.6, 1);
-    center.style.opacity = String(1 - ramp(p, 0.03, 0.16));
-    center.style.pointerEvents = p > 0.12 ? "none" : "";
-    if (manualLight === null) applyLit(p > 0.6);
+    center.style.opacity = String(1 - ramp(p, 0.02, 0.12));
+    center.style.pointerEvents = p > 0.08 ? "none" : "";
+    if (manualLight === null) applyLit(p > 0.38);
     else header.classList.toggle("dark", manualLight && p < 1);
     view.onFrame?.();
   };

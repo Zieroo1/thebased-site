@@ -637,14 +637,24 @@ export class LampView {
     return out;
   }
 
+  /** Where on the canvas the lamp stands, as fractions of width and height (0.5, 0.5 = centre). */
+  setScreenCenter(x: number, y: number) {
+    this.screenCenter = { x, y };
+    this.resize();
+  }
+  private screenCenter = { x: 0.5, y: 0.5 };
+
   /** Puts the camera so the whole lamp fits, front view slightly from above. */
   frame(snap = true) {
     const aspect = this.camera.aspect || 1;
     const pad = this.opts.frame?.pad ?? 1.18;
     const fov = THREE.MathUtils.degToRad(this.camera.fov);
     const height = this.height + (this.opts.only ? 0 : EXPLODE_LIFT * this.explodeTarget);
-    const needH = (height * pad) / 2 / Math.tan(fov / 2);
-    const needW = (this.radius * 2 * pad) / 2 / (Math.tan(fov / 2) * aspect);
+    // room on the tighter side of the lamp's screen position (both halves when it is centred)
+    const roomX = 2 * Math.min(this.screenCenter.x, 1 - this.screenCenter.x);
+    const roomY = 2 * Math.min(this.screenCenter.y, 1 - this.screenCenter.y);
+    const needH = (height * pad) / 2 / (Math.tan(fov / 2) * roomY);
+    const needW = (this.radius * 2 * pad) / 2 / (Math.tan(fov / 2) * aspect * roomX);
     const dist = Math.max(needH, needW) + this.radius;
     const cy = height * (0.5 + (this.opts.frame?.yBias ?? 0));
     const target = new THREE.Vector3(0, cy, 0);
@@ -695,6 +705,8 @@ export class LampView {
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h);
     this.camera.aspect = w / h;
+    // put the lamp at `screenCenter` of a full-screen canvas: the glow and shadow never hit a canvas edge
+    this.camera.setViewOffset(w, h, (0.5 - this.screenCenter.x) * w, (0.5 - this.screenCenter.y) * h, w, h);
     this.camera.updateProjectionMatrix();
     if (this.config) this.frame(true);
     this.loop();

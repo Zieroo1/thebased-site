@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------- hero */
-.hero { position: relative; height: 340vh; }
+.hero { position: relative; height: 270vh; }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); transition: background 0.8s, color 0.8s; }
 .hero-stage.lit { background: var(--night); color: var(--night-ink); }
 .hero-stage.lit .label { color: var(--night-muted); }
@@ -47,14 +47,13 @@
 .hero-stage.lit .callout { color: var(--night-ink); }
 .hero-stage.lit .callout .dot { background: var(--night); }
 @media (min-width: 861px) {
-  .hero-canvas, .hero-poster img { left: 32%; width: 68%; }
+  .hero-poster img { left: 32%; width: 68%; }
 }
 @media (max-width: 860px) {
   .hero-center { top: auto; bottom: 120px; transform: none; right: var(--pad); }
   .hero-title { font-size: clamp(34px, 10vw, 56px); }
-  .hero-canvas { top: 4%; height: 62%; }
   .hero-poster img { top: 9%; height: 51%; }
-  .hero-corner.tr { display: none; }
+  .hero-corner.tr, .hero-corner.tl { display: none; }
   .hero-corner.br { bottom: 28px; }
   .hero-cta .btn { flex: 1 1 auto; }
   .scroll-hint { display: none; }
