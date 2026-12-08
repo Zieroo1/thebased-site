@@ -5,11 +5,20 @@
 .hero-stage.lit .label { color: var(--night-muted); }
 .hero-stage.lit .label b { color: var(--night-ink); }
 .hero-poster img, .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* poster = transparent Cycles render of the hero lamp, sized to where the canvas draws it (lamp ≈ 65% of the height) */
-.hero-poster img { object-fit: contain; top: 9%; height: 82%; transition: opacity 1s; }
-.hero-poster.gone img { opacity: 0; }
-.hero-canvas { opacity: 0; transition: opacity 1s; touch-action: pan-y; }
-.hero-canvas.ready { opacity: 1; }
+/* poster = transparent Cycles render, sized to where the canvas draws the lamp; its shadow fades out at the edges */
+.hero-poster img {
+  object-fit: contain; top: 9%; height: 82%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+.webgl .hero-poster { display: none; }
+/* the 3D lamp eases in once its first frame is on screen */
+.hero-canvas { opacity: 0; transform: translateY(18px) scale(0.985); transition: opacity 1.3s ease, transform 1.6s var(--ease); touch-action: pan-y; }
+.hero-canvas.ready { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .line > span, .hero-cta, .hero-corner { animation: none; }
+  .hero-canvas { transform: none; }
+}
 .hero-corner { position: absolute; z-index: 2; max-width: 300px; }
 .hero-corner.tl { left: var(--pad); top: calc(var(--header) + 12px); }
 .hero-corner.tr { right: var(--pad); top: calc(var(--header) + 12px); text-align: right; }
@@ -19,6 +28,12 @@
 .hero-center { position: absolute; z-index: 2; left: var(--pad); top: 50%; transform: translateY(-50%); transition: opacity 0.5s, transform 0.5s; }
 .hero-title { font-size: clamp(40px, 5.4vw, 88px); line-height: 0.92; letter-spacing: -0.045em; }
 .hero-title .line { display: block; overflow: hidden; }
+/* entrance: headline lines rise out of their masks, then buttons and corner labels fade in */
+.hero-title .line > span { display: block; animation: rise 1.1s var(--ease) both; }
+.hero-title .line:nth-child(2) > span { animation-delay: 0.12s; }
+.hero-cta, .hero-corner { animation: fade 1s ease 0.45s both; }
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes fade { from { opacity: 0; } }
 .hero-cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
 .hero-kit { display: inline-block; margin-bottom: 14px; }
 .hero-kit:hover b { text-decoration: underline; text-underline-offset: 3px; }
@@ -28,7 +43,7 @@
 .progress { width: 140px; height: 1px; background: var(--line-2); position: relative; }
 .progress i { position: absolute; inset: 0 auto 0 0; width: 0; background: currentColor; }
 .hero-stage.lit .progress { background: rgba(233, 237, 242, 0.2); }
-.hero-stage .callout { color: var(--ink); }
+.hero-stage .callout { color: var(--ink); opacity: 0; }        /* shown only while the lamp is taken apart (home.ts) */
 .hero-stage.lit .callout { color: var(--night-ink); }
 .hero-stage.lit .callout .dot { background: var(--night); }
 @media (min-width: 861px) {

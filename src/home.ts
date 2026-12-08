@@ -34,7 +34,6 @@ kitsLight.addEventListener("click", () => {
 const hero = document.querySelector<HTMLElement>("#hero")!;
 const stage = hero.querySelector<HTMLElement>(".hero-stage")!;
 const canvas = hero.querySelector<HTMLCanvasElement>(".hero-canvas")!;
-const poster = hero.querySelector<HTMLElement>(".hero-poster")!;
 const center = hero.querySelector<HTMLElement>(".hero-center")!;
 const hud = hero.querySelector<HTMLElement>("#hud")!;
 const bar = hero.querySelector<HTMLElement>("#hero-progress")!;
@@ -44,15 +43,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const HERO_KIT = KITS.find((k) => k.id === "porcini")!;
 let manualLight: boolean | null = null;
-
-function supportsWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 type Callout = { key: string; el: HTMLElement; line: SVGLineElement; dx: number; dy: number };
 
@@ -81,8 +71,8 @@ function calloutText(key: string): [string, string] {
 }
 
 async function startHero() {
-  if (!supportsWebGL()) return;                                 // the poster render stays
-  const { LampView } = await import("./lib/lamp3d");            // lazy chunk: three.js loads after the poster paints
+  if (!document.documentElement.classList.contains("webgl")) return;   // set in <head>; the poster stays
+  const { LampView } = await import("./lib/lamp3d");            // lazy chunk: three.js loads after first paint
   const view = new LampView(canvas, { autoRotate: reduced ? 0 : 0.22, frame: { pad: 1.55, yBias: 0.04 } });
   const callouts = makeCallouts();
 
@@ -103,8 +93,8 @@ async function startHero() {
     c.el.querySelector("em")!.textContent = sub;
   }
   await view.set({ shade: HERO_KIT.shade, base: HERO_KIT.base, colors: HERO_KIT.colors });
-  canvas.classList.add("ready");
-  poster.classList.add("gone");
+  // reveal once the first frame is actually on the canvas (two rAFs: render, then composite)
+  requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add("ready")));
 
   const applyLit = (on: boolean) => {
     view.setLit(on);
@@ -138,4 +128,7 @@ async function startHero() {
   onScroll();
 }
 
-startHero().catch((e) => console.error("hero 3D", e));
+startHero().catch((e) => {
+  console.error("hero 3D", e);
+  document.documentElement.classList.remove("webgl");            // show the rendered poster instead
+});

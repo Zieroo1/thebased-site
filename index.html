@@ -14,7 +14,7 @@
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="/img/kit_porcini_day-480.webp" imagesrcset="/img/kit_porcini_day-480.webp 480w, /img/kit_porcini_day.webp 960w" imagesizes="(max-width: 860px) 60vw, 40vw">
+  <script>try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("webgl"); } catch {}</script>
 </head>
 <body>
 <!--#header-->
@@ -23,8 +23,9 @@
   <!-- ============================================================ hero: scroll takes the lamp apart, then switches it on -->
   <section class="hero" id="hero" aria-label="the Based">
     <div class="hero-stage">
+      <!-- fallback for browsers without WebGL only; with WebGL the 3D lamp fades in instead -->
       <picture class="hero-poster">
-        <img src="/img/kit_porcini_day-480.webp" srcset="/img/kit_porcini_day-480.webp 480w, /img/kit_porcini_day.webp 960w" sizes="(max-width: 860px) 60vw, 40vw" alt="Лампа «Боровик»: шляпка на ножке" width="960" height="1200" fetchpriority="high">
+        <img src="/img/kit_porcini_day-480.webp" srcset="/img/kit_porcini_day-480.webp 480w, /img/kit_porcini_day.webp 960w" sizes="(max-width: 860px) 60vw, 40vw" alt="Лампа «Боровик»: шляпка на ножке" width="960" height="1200" loading="lazy">
       </picture>
       <canvas class="hero-canvas" aria-label="3D-модель лампы: прокрутите, чтобы разобрать её на детали"></canvas>
       <div class="hud" id="hud"></div>
@@ -39,7 +40,7 @@
       </div>
 
       <div class="hero-center">
-        <h1 class="hero-title"><span class="line">Лампы из одной</span><span class="line">нити пластика</span></h1>
+        <h1 class="hero-title"><span class="line"><span>Лампы из одной</span></span><span class="line"><span>нити пластика</span></span></h1>
         <div class="hero-cta">
           <a class="btn solid" href="#kits" data-scramble><span class="s">Готовые комплекты</span></a>
           <a class="btn" href="/build" data-scramble><span class="s">Собрать свою лампу</span> <span class="arrow">→</span></a>
