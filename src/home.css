@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------- hero */
-.hero { position: relative; height: 270vh; }
+.hero { position: relative; height: 290vh; }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); transition: background 0.8s, color 0.8s; }
 .hero-stage.lit { background: var(--night); color: var(--night-ink); }
 .hero-stage.lit .label { color: var(--night-muted); }

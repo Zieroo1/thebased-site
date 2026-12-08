@@ -113,18 +113,19 @@ async function startHero() {
     applyLit(manualLight);
   });
 
-  // scroll (1.7 screens): 0–4% hold · 4–24% take apart (callouts) · 24–30% hold · 30–42% put together · 38%+ light on
+  // scroll (1.9 screens): 0–10% hold · 10–48% take apart (callouts) · 48–66% hold · 66–83% put together ·
+  // 76%+ light on, then half a screen lit before the page moves on
   const ramp = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const onScroll = () => {
     const total = hero.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total));
     bar.style.width = `${p * 100}%`;
-    const apart = ramp(p, 0.04, 0.24) * (1 - ramp(p, 0.3, 0.42));
+    const apart = ramp(p, 0.1, 0.48) * (1 - ramp(p, 0.66, 0.83));
     view.setExplode(apart);
     hudOpacity = ramp(apart, 0.6, 1);
-    center.style.opacity = String(1 - ramp(p, 0.02, 0.12));
-    center.style.pointerEvents = p > 0.08 ? "none" : "";
-    if (manualLight === null) applyLit(p > 0.38);
+    center.style.opacity = String(1 - ramp(p, 0.04, 0.2));
+    center.style.pointerEvents = p > 0.15 ? "none" : "";
+    if (manualLight === null) applyLit(p > 0.76);
     else header.classList.toggle("dark", manualLight && p < 1);
     view.onFrame?.();
   };
