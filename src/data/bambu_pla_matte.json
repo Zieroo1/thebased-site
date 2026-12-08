@@ -1,0 +1,152 @@
+[
+ {
+  "code": "11100",
+  "en": "Ivory White",
+  "hex": "#FFFFFF",
+  "ru": "Слоновая кость"
+ },
+ {
+  "code": "11101",
+  "en": "Charcoal",
+  "hex": "#000000",
+  "ru": "Уголь"
+ },
+ {
+  "code": "11102",
+  "en": "Ash Gray",
+  "hex": "#9B9EA0",
+  "ru": "Пепельный"
+ },
+ {
+  "code": "11103",
+  "en": "Bone White",
+  "hex": "#CBC6B8",
+  "ru": "Костяной"
+ },
+ {
+  "code": "11104",
+  "en": "Nardo Gray",
+  "hex": "#757575",
+  "ru": "Серый нардо"
+ },
+ {
+  "code": "11200",
+  "en": "Scarlet Red",
+  "hex": "#DE4343",
+  "ru": "Алый"
+ },
+ {
+  "code": "11201",
+  "en": "Sakura Pink",
+  "hex": "#E8AFCF",
+  "ru": "Сакура"
+ },
+ {
+  "code": "11202",
+  "en": "Dark Red",
+  "hex": "#BB3D43",
+  "ru": "Тёмно-красный"
+ },
+ {
+  "code": "11203",
+  "en": "Terracotta",
+  "hex": "#B15533",
+  "ru": "Терракота"
+ },
+ {
+  "code": "11204",
+  "en": "Plum",
+  "hex": "#950051",
+  "ru": "Слива"
+ },
+ {
+  "code": "11300",
+  "en": "Mandarin Orange",
+  "hex": "#F99963",
+  "ru": "Мандарин"
+ },
+ {
+  "code": "11400",
+  "en": "Lemon Yellow",
+  "hex": "#F7D959",
+  "ru": "Лимонный"
+ },
+ {
+  "code": "11401",
+  "en": "Desert Tan",
+  "hex": "#E8DBB7",
+  "ru": "Песочный"
+ },
+ {
+  "code": "11500",
+  "en": "Grass Green",
+  "hex": "#61C680",
+  "ru": "Травяной"
+ },
+ {
+  "code": "11501",
+  "en": "Dark Green",
+  "hex": "#68724D",
+  "ru": "Тёмно-зелёный"
+ },
+ {
+  "code": "11502",
+  "en": "Apple Green",
+  "hex": "#C2E189",
+  "ru": "Яблочный"
+ },
+ {
+  "code": "11600",
+  "en": "Marine Blue",
+  "hex": "#0078BF",
+  "ru": "Морской синий"
+ },
+ {
+  "code": "11601",
+  "en": "Ice Blue",
+  "hex": "#A3D8E1",
+  "ru": "Ледяной"
+ },
+ {
+  "code": "11602",
+  "en": "Dark Blue",
+  "hex": "#042F56",
+  "ru": "Тёмно-синий"
+ },
+ {
+  "code": "11603",
+  "en": "Sky Blue",
+  "hex": "#56B7E6",
+  "ru": "Небесный"
+ },
+ {
+  "code": "11700",
+  "en": "Lilac Purple",
+  "hex": "#AE96D4",
+  "ru": "Сиреневый"
+ },
+ {
+  "code": "11800",
+  "en": "Latte Brown",
+  "hex": "#D3B7A7",
+  "ru": "Латте"
+ },
+ {
+  "code": "11801",
+  "en": "Dark Brown",
+  "hex": "#7D6556",
+  "ru": "Тёмно-коричневый"
+ },
+ {
+  "code": "11802",
+  "en": "Dark Chocolate",
+  "hex": "#4D3324",
+  "ru": "Горький шоколад"
+ },
+ {
+  "code": "11803",
+  "en": "Caramel",
+  "hex": "#AE835B",
+  "ru": "Карамель"
+ }
+]

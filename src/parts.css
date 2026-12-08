@@ -1,0 +1,33 @@
+.parts-intro { padding-top: calc(var(--header) + clamp(48px, 8vw, 110px)); padding-bottom: clamp(40px, 6vw, 72px); }
+.parts-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+.parts-section { padding: 0 var(--pad) clamp(64px, 9vw, 120px); scroll-margin-top: var(--header); }
+.parts-head { display: grid; grid-template-columns: 48px auto 1fr; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid var(--ink); margin-bottom: 20px; }
+.parts-head h3 { font-size: clamp(22px, 2.6vw, 34px); font-weight: 700; }
+.parts-head p { justify-self: end; text-align: right; }
+@media (max-width: 760px) { .parts-head { grid-template-columns: 40px 1fr; } .parts-head p { grid-column: 1 / -1; justify-self: start; text-align: left; } }
+.grid.parts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .grid.parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid.parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .grid.parts { grid-template-columns: 1fr; } }
+.part { scroll-margin-top: calc(var(--header) + 20px); }
+.part:target { outline: 1px solid var(--ink); outline-offset: -1px; }
+.part-media { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--bg); }
+.part-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.part-media:hover img { transform: scale(1.04); }
+
+.part-modal { display: grid; grid-template-columns: 1.1fr 1fr; min-height: min(680px, calc(100vh - 24px)); }
+.pm-view { position: relative; background: var(--bg); min-height: 360px; }
+.pm-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.pm-hint { position: absolute; left: 18px; bottom: 16px; pointer-events: none; }
+.pm-info { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 18px; }
+.pm-top { display: flex; justify-content: space-between; align-items: center; }
+.pm-info h2 { font-size: clamp(30px, 3.6vw, 48px); }
+.pm-fit { font-size: 12px; padding: 10px 12px; background: var(--bg); }
+.pm-palette { margin-top: 12px; }
+.pm-buy { margin-top: auto; display: flex; gap: 14px; align-items: center; }
+.pm-buy .qty { margin-top: 0; }
+.pm-buy .price { margin-left: auto; font-size: 20px; }
+@media (max-width: 860px) {
+  .part-modal { grid-template-columns: 1fr; }
+  .pm-view { min-height: 44vh; }
+}

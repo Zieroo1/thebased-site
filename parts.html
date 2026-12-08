@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Плафоны и основания с цоколем отдельно — the Based</title>
+  <meta name="description" content="Каталог деталей ламп the Based: 8 плетёных плафонов и 7 бархатных оснований в сборе с цоколем. Каждая деталь в любом из 25 цветов Bambu Lab PLA Matte.">
+  <meta name="theme-color" content="#d7dadf">
+  <!--#canonical /parts-->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Детали ламп the Based">
+  <meta property="og:description" content="Плафоны и основания с цоколем отдельно, в 25 цветах PLA Matte.">
+  <meta property="og:image" content="/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<!--#header-->
+
+<main>
+  <section class="section parts-intro">
+    <div class="section-head" style="margin-bottom:0">
+      <div><p class="label slashes">Каталог деталей</p><h2>Плафоны<br>и основания</h2></div>
+      <div><p class="lead">Любой плафон ставится на любое основание: замок во всей коллекции одинаковый. Основание продаётся в сборе со своим цоколем на резьбе — цвет основания и цвет цоколя выбираете отдельно, из {{colors}} цветов.</p>
+        <nav class="parts-nav" aria-label="Разделы каталога"><a class="btn small" href="#shades">Плафоны · 8</a><a class="btn small" href="#bases">Основания с цоколем · 7</a></nav></div>
+    </div>
+  </section>
+
+  <section class="parts-section" id="shades">
+    <div class="parts-head"><span class="label slashes">01</span><h3>Плафоны</h3><p class="label">Печатаются одной линией 0,55 мм · свет сквозь щели плетения</p></div>
+    <div class="grid parts"><!--#parts-shade--></div>
+  </section>
+  <section class="parts-section" id="bases">
+    <div class="parts-head"><span class="label slashes">02</span><h3>Основания с цоколем</h3><p class="label">Продаются в сборе · бархат fuzzy skin · патрон E27 · паз для шнура</p></div>
+    <div class="grid parts"><!--#parts-base--></div>
+  </section>
+</main>
+
+<div class="overlay part-overlay" data-part-close></div>
+<div class="modal part-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="pm-view"><canvas id="part-canvas" aria-label="Деталь в 3D"></canvas><p class="label pm-hint">Перетащите, чтобы повернуть</p></div>
+  <div class="pm-info">
+    <div class="pm-top"><span class="label" id="pm-kind"></span><button class="close" type="button" data-part-close>Закрыть ✕</button></div>
+    <h2 id="pm-title"></h2>
+    <p class="kit-note" id="pm-about"></p>
+    <dl class="kit-spec" id="pm-spec"></dl>
+    <p class="pm-fit" id="pm-fit"></p>
+    <div>
+      <div class="part-tabs pm-tabs" role="tablist" id="pm-tabs" hidden></div>
+      <p class="label">Цвет · <b id="pm-color"></b></p>
+      <div class="palette pm-palette" id="pm-palette" role="radiogroup" aria-label="Цвет детали"></div>
+    </div>
+    <div class="pm-buy">
+      <div class="qty"><button type="button" id="pm-minus" aria-label="Меньше">−</button><span class="num" id="pm-qty">1</span><button type="button" id="pm-plus" aria-label="Больше">+</button></div>
+      <span class="price num" id="pm-price"></span>
+      <button class="btn solid" type="button" id="pm-add">В корзину</button>
+    </div>
+  </div>
+</div>
+
+<!--#footer-->
+<script type="module" src="/src/parts.ts"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>the Based — настольные лампы из матового PLA: комплекты и конструктор</title>
+  <meta name="description" content="Настольные лампы the Based: плетёный плафон из одной нити пластика, бархатное основание и цоколь. 8 плафонов, 7 оснований и 25 цветов Bambu Lab PLA Matte. Готовые комплекты и конструктор.">
+  <meta name="theme-color" content="#d7dadf">
+  <!--#canonical /-->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="the Based — лампы из одной нити пластика">
+  <meta property="og:description" content="Готовые комплекты и конструктор: 8 плафонов × 7 оснований × 25 цветов PLA Matte.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/img/kit_porcini_day-480.webp" imagesrcset="/img/kit_porcini_day-480.webp 480w, /img/kit_porcini_day.webp 960w" imagesizes="(max-width: 860px) 60vw, 40vw">
+</head>
+<body>
+<!--#header-->
+
+<main>
+  <!-- ============================================================ hero: scroll takes the lamp apart, then switches it on -->
+  <section class="hero" id="hero" aria-label="the Based">
+    <div class="hero-stage">
+      <picture class="hero-poster">
+        <img src="/img/kit_porcini_day-480.webp" srcset="/img/kit_porcini_day-480.webp 480w, /img/kit_porcini_day.webp 960w" sizes="(max-width: 860px) 60vw, 40vw" alt="Лампа «Боровик»: шляпка на ножке" width="960" height="1200" fetchpriority="high">
+      </picture>
+      <canvas class="hero-canvas" aria-label="3D-модель лампы: прокрутите, чтобы разобрать её на детали"></canvas>
+      <div class="hud" id="hud"></div>
+
+      <div class="hero-corner tl">
+        <p class="label slash">Copyright © the Based</p>
+        <p class="label" style="margin-top:10px">Настольные лампы.<br>Печать из PLA Matte.</p>
+      </div>
+      <div class="hero-corner tr">
+        <p class="label slashes"><b>Манифест</b></p>
+        <p class="label manifesto">Плафон — одна линия пластика 0,55 мм, уложенная волной. Ряды касаются друг друга только в точках пересечения, а между ними остаются щели. Сквозь них и светит лампа.</p>
+      </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title"><span class="line">Лампы из одной</span><span class="line">нити пластика</span></h1>
+        <div class="hero-cta">
+          <a class="btn solid" href="#kits" data-scramble><span class="s">Готовые комплекты</span></a>
+          <a class="btn" href="/build" data-scramble><span class="s">Собрать свою лампу</span> <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-corner bl">
+        <a class="label hero-kit" href="#kit-porcini"><b>«Боровик»</b> · шляпка + ножка</a>
+        <p class="label scroll-hint">Прокрутите — лампа разберётся на детали</p>
+      </div>
+      <div class="hero-corner br">
+        <button type="button" class="label light-toggle" id="hero-light" aria-pressed="false">☼ Свет: <b>выкл</b></button>
+        <div class="progress" aria-hidden="true"><i id="hero-progress"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ facts -->
+  <section class="facts" aria-label="Коротко">
+    <div class="fact reveal"><b class="num">{{forms}}</b><span class="label">форм: 8 плафонов × 7 оснований</span></div>
+    <div class="fact reveal"><b class="num">{{colors}}</b><span class="label">цветов Bambu Lab PLA Matte</span></div>
+    <div class="fact reveal"><b class="num">{{minH}}–{{maxH}}</b><span class="label">мм высота лампы</span></div>
+    <div class="fact reveal"><b class="num">60°</b><span class="label">поворот замка: плафон меняется без инструментов</span></div>
+  </section>
+
+  <!-- ============================================================ kits -->
+  <section class="section" id="kits">
+    <div class="section-head">
+      <div><p class="label slashes">Каталог · 01</p><h2 class="reveal">Готовые<br>комплекты</h2></div>
+      <div class="reveal">
+        <p class="lead">Восемь сочетаний плафона, основания и цоколя, подобранных по форме и цвету. Каждый комплект можно открыть в конструкторе и поменять любую деталь.</p>
+        <button type="button" class="label light-toggle" id="kits-light" aria-pressed="false" style="margin-top:20px">☼ Включить свет во всех лампах</button>
+      </div>
+    </div>
+    <div class="grid kits"><!--#kits--></div>
+  </section>
+
+  <!-- ============================================================ constructor promo -->
+  <section class="build-promo night" id="build-promo">
+    <picture class="build-bg">
+      <img src="/img/hero_night-960.webp" srcset="/img/hero_night-960.webp 960w, /img/hero_night-1600.webp 1600w, /img/hero_night.webp 2400w" sizes="100vw" alt="Включённые лампы the Based в темноте" width="2400" height="1260" loading="lazy" decoding="async">
+    </picture>
+    <div class="build-copy">
+      <p class="label slashes">Конструктор · 02</p>
+      <h2 class="reveal">Соберите<br>свою</h2>
+      <p class="lead reveal">Выберите плафон, основание и цвет каждой из трёх деталей. Модель в конструкторе построена по тем же файлам, по которым печатается лампа: высота, вес и время печати считаются сразу.</p>
+      <dl class="build-math reveal">
+        <div><dt class="label">Форм</dt><dd class="num">8 × 7</dd></div>
+        <div><dt class="label">Цветов на деталь</dt><dd class="num">{{colors}}</dd></div>
+        <div><dt class="label">Всего вариантов</dt><dd class="num">{{combos}}</dd></div>
+      </dl>
+      <a class="btn solid reveal" href="/build" data-scramble><span class="s">Собрать свою лампу</span> <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============================================================ technology -->
+  <section class="section" id="tech">
+    <div class="section-head">
+      <div><p class="label slashes">Технология · 03</p><h2 class="reveal">Как это<br>устроено</h2></div>
+      <p class="lead reveal">Каждая деталь рассчитана под печать на 3D-принтере без поддержек и без постобработки: геометрию стенки, замка и резьбы проверяли на пересечения и нависания не круче 45°.</p>
+    </div>
+    <div class="tech">
+      <figure class="tech-item reveal">
+        <img src="/img/detail_weave-800.webp" srcset="/img/detail_weave-800.webp 800w, /img/detail_weave.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1000" alt="Плетёная стенка включённой лампы: свет выходит сквозь щели между рядами" loading="lazy" decoding="async">
+        <figcaption><span class="label">01</span><h3>Плетёная стенка</h3>
+          <p>Одна линия 0,55 мм уходит волной на ±0,6 мм. Каждые четыре слоя волна меняет фазу: новый ряд опирается на старый только в точках пересечения, а на 70% длины шва перекидывается мостиком 1–2 мм. Ступеньки между рядами — это щели, сквозь которые идёт свет. В «Ели» таких рядов 275.</p></figcaption>
+      </figure>
+      <figure class="tech-item reveal">
+        <img src="/img/detail_velvet-800.webp" srcset="/img/detail_velvet-800.webp 800w, /img/detail_velvet.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1000" alt="Бархатная поверхность основания с вертикальными рёбрами" loading="lazy" decoding="async">
+        <figcaption><span class="label">02</span><h3>Бархатное основание</h3>
+          <p>Сопло мелко дрожит на внешней стенке — амплитуда 0,25 мм, шаг 0,3 мм — и рёбра основания получаются бархатными на ощупь. Резьба и горловина с замком печатаются гладкими и точными. Внутри — полость: для высоких сочетаний в неё можно положить груз.</p></figcaption>
+      </figure>
+      <figure class="tech-item reveal">
+        <img src="/img/detail_lock-800.webp" srcset="/img/detail_lock-800.webp 800w, /img/detail_lock.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1000" alt="Плафон приподнят над основанием: видны выступы замка" loading="lazy" decoding="async">
+        <figcaption><span class="label">03</span><h3>Поворотный замок</h3>
+          <p>Три выступа горловины входят в три выреза в дне плафона. Прижать и повернуть по часовой на 60° — до щелчка: его дают три пружинных язычка 1,6 мм с зубом. Люфт в закрытом положении около 1°. Замок одинаковый во всей коллекции, поэтому любой плафон встаёт на любое основание.</p></figcaption>
+      </figure>
+      <figure class="tech-item reveal">
+        <img src="/img/detail_logo-800.webp" srcset="/img/detail_logo-800.webp 800w, /img/detail_logo.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1000" alt="Гравировка the Based на ободе цоколя" loading="lazy" decoding="async">
+        <figcaption><span class="label">04</span><h3>Цоколь на резьбе</h3>
+          <p>Основание вкручивается в цоколь: правая резьба шагом 3 мм, три оборота до упора. Шнур идёт в паз сзади и закрывается цоколем — снаружи остаётся аккуратное окно. На ободе вдавлен логотип: 45 × 7 мм, глубина 0,6 мм, на гладкой панели посреди бархата.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ parts promo -->
+  <section class="section parts-promo" id="collection">
+    <div class="section-head">
+      <div><p class="label slashes">Детали · 04</p><h2 class="reveal">Каждая деталь<br>отдельно</h2></div>
+      <div class="reveal"><p class="lead">Плафоны и основания продаются отдельно, каждое — в любом из {{colors}} цветов. Основание идёт в сборе со своим цоколем, цвет цоколя выбирается отдельно. Новый плафон встаёт на ваше основание тем же замком.</p>
+        <a class="btn" href="/parts" style="margin-top:24px" data-scramble><span class="s">Каталог деталей</span> <span class="arrow">→</span></a></div>
+    </div>
+    <div class="forms-strip reveal" aria-label="Формы плафонов">
+      <a href="/parts#shade-puff"><img src="/img/part_shade_puff-480.webp" alt="Плафон Пуф" width="480" height="480" loading="lazy"><span class="label">Пуф</span></a>
+      <a href="/parts#shade-twin"><img src="/img/part_shade_twin-480.webp" alt="Плафон Твин" width="480" height="480" loading="lazy"><span class="label">Твин</span></a>
+      <a href="/parts#shade-trio"><img src="/img/part_shade_trio-480.webp" alt="Плафон Трио" width="480" height="480" loading="lazy"><span class="label">Трио</span></a>
+      <a href="/parts#shade-tower"><img src="/img/part_shade_tower-480.webp" alt="Плафон Башня" width="480" height="480" loading="lazy"><span class="label">Башня</span></a>
+      <a href="/parts#shade-pine"><img src="/img/part_shade_pine-480.webp" alt="Плафон Ель" width="480" height="480" loading="lazy"><span class="label">Ель</span></a>
+      <a href="/parts#shade-cap"><img src="/img/part_shade_cap-480.webp" alt="Плафон Шляпка" width="480" height="480" loading="lazy"><span class="label">Шляпка</span></a>
+      <a href="/parts#shade-bell"><img src="/img/part_shade_bell-480.webp" alt="Плафон Колокол" width="480" height="480" loading="lazy"><span class="label">Колокол</span></a>
+      <a href="/parts#shade-drop"><img src="/img/part_shade_drop-480.webp" alt="Плафон Луковица" width="480" height="480" loading="lazy"><span class="label">Луковица</span></a>
+    </div>
+    <div class="forms-strip bases reveal" aria-label="Формы оснований">
+      <a href="/parts#base-puck"><img src="/img/part_base_puck-480.webp" alt="Основание Шайба" width="480" height="480" loading="lazy"><span class="label">Шайба</span></a>
+      <a href="/parts#base-drum"><img src="/img/part_base_drum-480.webp" alt="Основание Барабан" width="480" height="480" loading="lazy"><span class="label">Барабан</span></a>
+      <a href="/parts#base-column"><img src="/img/part_base_column-480.webp" alt="Основание Колонна" width="480" height="480" loading="lazy"><span class="label">Колонна</span></a>
+      <a href="/parts#base-cone"><img src="/img/part_base_cone-480.webp" alt="Основание Конус" width="480" height="480" loading="lazy"><span class="label">Конус</span></a>
+      <a href="/parts#base-stem"><img src="/img/part_base_stem-480.webp" alt="Основание Ножка" width="480" height="480" loading="lazy"><span class="label">Ножка</span></a>
+      <a href="/parts#base-bun"><img src="/img/part_base_bun-480.webp" alt="Основание Булочка" width="480" height="480" loading="lazy"><span class="label">Булочка</span></a>
+      <a href="/parts#base-duo"><img src="/img/part_base_duo-480.webp" alt="Основание Дуо" width="480" height="480" loading="lazy"><span class="label">Дуо</span></a>
+    </div>
+  </section>
+
+  <!-- ============================================================ electrics -->
+  <section class="section specs" id="specs">
+    <div class="section-head">
+      <div><p class="label slashes">Электрика и уход · 05</p><h2 class="reveal">Что нужно<br>знать</h2></div>
+      <p class="lead reveal">Пластик лампы — PLA. Он размягчается примерно при 55–60 °C, поэтому лампа рассчитана только на светодиодные лампочки.</p>
+    </div>
+    <dl class="spec-table reveal">
+      <div><dt class="label">Патрон</dt><dd>E27, крепится кольцом-гайкой в восьмигранном гнезде основания</dd></div>
+      <div><dt class="label">Лампочка</dt><dd>Только LED, до 8 Вт. Форма A60 помещается в любом плафоне ниже верхнего края</dd></div>
+      <div><dt class="label">Шнур</dt><dd>Плоский 2 × 0,75, с выключателем или диммером. Выходит из паза сзади, стяжка внутри держит его от выдёргивания</dd></div>
+      <div><dt class="label">Материал</dt><dd>Bambu Lab PLA Matte. Плафон — 70–128 г, основание с цоколем — 138–176 г</dd></div>
+      <div><dt class="label">Устойчивость</dt><dd>Высокий плафон на узком основании легко опрокинуть: такие сочетания конструктор помечает. В полость основания можно положить груз</dd></div>
+      <div><dt class="label">Уход</dt><dd>Стенка плафона тонкая: берите лампу за бортик, ножку плафона или основание. Пыль снимается мягкой кистью</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================================================ faq -->
+  <section class="section faq" id="faq">
+    <div class="section-head">
+      <div><p class="label slashes">Вопросы · 06</p><h2 class="reveal">Вопросы<br>и ответы</h2></div>
+      <div class="reveal"><p class="lead">Не нашли ответ — напишите, ответим в Telegram или по телефону.</p>
+        <button class="btn" type="button" style="margin-top:24px" data-open-question data-scramble><span class="s">Задать вопрос</span></button></div>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>Можно поменять плафон потом?</summary>
+        <p>Да. Плафон снимается без инструментов: поверните его против часовой стрелки до второго упора и поднимите. Любой из восьми плафонов встаёт на любое из семи оснований — замок у всех одинаковый. Плафоны продаются отдельно в <a class="link" href="/parts">каталоге деталей</a>.</p></details>
+      <details class="reveal"><summary>Какую лампочку ставить?</summary>
+        <p>Светодиодную с цоколем E27, не мощнее 8 Вт. Колба A60 помещается в любом плафоне ниже верхнего края. Лампочка вкручивается через верхнее отверстие плафона, когда он уже стоит на основании.</p></details>
+      <details class="reveal"><summary>Почему светит только сквозь щели?</summary>
+        <p>У тёмных цветов — «Уголь», «Горький шоколад», «Тёмно-синий» — стенка непрозрачная, и свет выходит только через щели плетения: на стене получается узор из точек. Светлые цвета пропускают свет и сквозь саму стенку 0,55 мм — плафон светится целиком, в цвет пластика.</p></details>
+      <details class="reveal"><summary>Насколько точны цвета?</summary>
+        <p>Это 25 официальных цветов линейки Bambu Lab PLA Matte, у каждого указан код производителя. На сайте они показаны по официальным HEX-кодам; на разных экранах оттенок может немного отличаться от пластика.</p></details>
+      <details class="reveal"><summary>Сколько печатается лампа?</summary>
+        <p>Плафон печатается от 4 до 8 часов, основание с цоколем — от 6 до 15. Готовые комплекты в каталоге — от {{minHours}} до {{maxHours}} часов печати. Время для вашей сборки конструктор показывает сразу; сроки изготовления подтвердим при заказе.</p></details>
+      <details class="reveal"><summary>Как оформить заказ?</summary>
+        <p>{{orderHow}}</p></details>
+    </div>
+  </section>
+</main>
+
+<!--#footer-->
+<script type="module" src="/src/home.ts"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env.local
+.env*.local
+.vercel/
+# raw Cycles renders (tools/render_site.py); the site uses the optimized public/img
+renders_raw/

@@ -1,0 +1,133 @@
+{
+  "shades": {
+    "puff": {
+      "height": 120.0,
+      "diameter": 208.4,
+      "top_r": 70.00076574676952,
+      "seam_deg": 89.99999999999999,
+      "seam_half_deg": 0.15769480599930913
+    },
+    "twin": {
+      "height": 184.8,
+      "diameter": 192.4,
+      "top_r": 64.00159733627281,
+      "seam_deg": 90.89999999999999,
+      "seam_half_deg": 0.17188733853924698
+    },
+    "trio": {
+      "height": 216.0,
+      "diameter": 160.4,
+      "top_r": 54.00116107990835,
+      "seam_deg": 91.07142857142857,
+      "seam_half_deg": 0.204627783975294
+    },
+    "tower": {
+      "height": 228.0,
+      "diameter": 140.3,
+      "top_r": 50.002531391454646,
+      "seam_deg": 90.0,
+      "seam_half_deg": 0.23546210758800953
+    },
+    "pine": {
+      "height": 228.0,
+      "diameter": 220.4,
+      "top_r": 56.00253139145465,
+      "seam_deg": 91.56521739130436,
+      "seam_half_deg": 0.149467250903693
+    },
+    "cap": {
+      "height": 175.2,
+      "diameter": 244.4,
+      "top_r": 80.00272830085136,
+      "seam_deg": 90.703125,
+      "seam_half_deg": 0.13428698323378668
+    },
+    "bell": {
+      "height": 200.8,
+      "diameter": 204.4,
+      "top_r": 80.00060813703665,
+      "seam_deg": 88.3177570093458,
+      "seam_half_deg": 0.16064237246658594
+    },
+    "drop": {
+      "height": 153.6,
+      "diameter": 200.4,
+      "top_r": 48.002177223546816,
+      "seam_deg": 90.0,
+      "seam_half_deg": 0.16370222718023522
+    }
+  },
+  "bases": {
+    "puck": {
+      "height": 52.0,
+      "total": 67.6,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 120.4,
+      "bottom_d": 120.0,
+      "top_r": 57.0,
+      "below_ledge": 49.8
+    },
+    "drum": {
+      "height": 96.0,
+      "total": 111.6,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 100.4,
+      "bottom_d": 100.0,
+      "top_r": 47.0,
+      "below_ledge": 93.8
+    },
+    "column": {
+      "height": 170.0,
+      "total": 185.6,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 88.4,
+      "bottom_d": 88.0,
+      "top_r": 41.0,
+      "below_ledge": 167.8
+    },
+    "cone": {
+      "height": 115.0,
+      "total": 130.6,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 124.4,
+      "bottom_d": 124.0,
+      "top_r": 44.0,
+      "below_ledge": 112.8
+    },
+    "stem": {
+      "height": 180.0,
+      "total": 195.6,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 116.4,
+      "bottom_d": 116.0,
+      "top_r": 40.0,
+      "below_ledge": 177.8
+    },
+    "bun": {
+      "height": 71.6,
+      "total": 87.2,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 132.4,
+      "bottom_d": 104.0,
+      "top_r": 46.0,
+      "below_ledge": 69.3
+    },
+    "duo": {
+      "height": 101.1,
+      "total": 116.7,
+      "bottom": 18.0,
+      "spigot": 10.35,
+      "diameter": 124.4,
+      "bottom_d": 100.0,
+      "top_r": 46.0,
+      "below_ledge": 98.8
+    }
+  },
+  "lock_turn": 60.0
+}
