@@ -1,5 +1,6 @@
 import { cart, describe, type CartItem } from "./cart";
 import { PRICES, money, swatch, url } from "./catalog";
+import { typo } from "./typo";
 
 /** Static hosting (GitHub Pages): orders open in Telegram for this username instead of POST /api/order. */
 const ORDER_TG = import.meta.env.VITE_ORDER_TG as string | undefined;
@@ -316,11 +317,35 @@ function wireHeader() {
   });
 }
 
+// ---------------------------------------------------------------- typography for text inserted by scripts
+const RAW = /^(SCRIPT|STYLE|TEXTAREA|PRE)$/;
+function fixText(node: Node) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    if (RAW.test(node.parentElement?.tagName ?? "")) return;
+    const next = typo(node.nodeValue ?? "");
+    if (next !== node.nodeValue) node.nodeValue = next;       // idempotent: the observer sees no further change
+    return;
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE || RAW.test((node as Element).tagName)) return;
+  node.childNodes.forEach(fixText);
+}
+
+function wireTypography() {
+  fixText(document.body);
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "characterData") fixText(r.target);
+      else r.addedNodes.forEach(fixText);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
 export function initChrome() {
   wireHeader();
   wireDrawer();
   wireScramble();
   wireReveal();
+  wireTypography();
 }
 
 export { wireScramble, esc };

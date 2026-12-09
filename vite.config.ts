@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
 import { handleOrderRequest, type OrderEnv } from "./server/order.js";
 import { fill } from "./server/partials.js";
+import { typoHtml } from "./src/lib/typo.js";
 
 const PAGES = ["index", "build", "parts", "privacy"];
 // Deploy base: "/" on Vercel, "/thebased-site/" for the GitHub Pages project site (set by the Pages workflow)
@@ -11,7 +12,7 @@ const BASE = (process.env.BASE_PATH ?? "/").replace(/\/?$/, "/");
 const SITE = (process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "")).replace(/\/$/, "");
 
 function page(html: string) {
-  const out = fill(html).replace(/<!--#canonical (\S+)-->/, (_, path: string) => (SITE ? `<link rel="canonical" href="${SITE}${path}">` : ""));
+  const out = typoHtml(fill(html)).replace(/<!--#canonical (\S+)-->/, (_, path: string) => (SITE ? `<link rel="canonical" href="${SITE}${path}">` : ""));
   return SITE ? out.replace(/property="og:image" content="\//g, `property="og:image" content="${SITE}/`) : out;
 }
 
