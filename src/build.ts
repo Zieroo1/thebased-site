@@ -125,6 +125,7 @@ lightBtn.addEventListener("click", () => {
   const on = !viewport.classList.contains("lit");
   viewport.classList.toggle("lit", on);
   lightBtn.setAttribute("aria-pressed", String(on));
+  lightBtn.textContent = on ? "☾ Погасить" : "☼ Зажечь";
   view.setLit(on);
 });
 const explodeBtn = $("#t-explode");

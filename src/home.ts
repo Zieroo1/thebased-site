@@ -28,10 +28,10 @@ function setLit(card: HTMLElement, on: boolean) {
   card.classList.toggle("lit", on);
   const btn = card.querySelector<HTMLButtonElement>(".kit-light")!;
   btn.setAttribute("aria-pressed", String(on));
-  btn.textContent = on ? "☾ Выключить" : "☼ Включить";
+  btn.textContent = on ? "☾ Погасить" : "☼ Зажечь";
   const all = cards.every((c) => c.classList.contains("lit"));
   kitsLight.setAttribute("aria-pressed", String(all));
-  kitsLight.textContent = all ? "☾ Выключить свет во всех лампах" : "☼ Включить свет во всех лампах";
+  kitsLight.textContent = all ? "☾ Погасить все лампы" : "☼ Зажечь все лампы";
 }
 kitsLight.addEventListener("click", () => {
   const on = !cards.every((c) => c.classList.contains("lit"));
@@ -115,7 +115,7 @@ async function startHero() {
     stage.classList.toggle("lit", on);
     header.classList.toggle("dark", on && scrollY < hero.offsetHeight - innerHeight);
     lightBtn.setAttribute("aria-pressed", String(on));
-    lightBtn.innerHTML = `${on ? "☾" : "☼"} Свет: <b>${on ? "вкл" : "выкл"}</b>`;
+    lightBtn.textContent = on ? "☾ Погасить лампу" : "☼ Зажечь лампу";
   };
   lightBtn.addEventListener("click", () => {
     manualLight = !stage.classList.contains("lit");

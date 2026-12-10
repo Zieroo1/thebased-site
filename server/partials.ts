@@ -66,7 +66,7 @@ export function kitCards() {
         `<img class="${mode}" src="/img/kit_${k.id}_${mode}-480.webp" srcset="/img/kit_${k.id}_${mode}-480.webp 480w, /img/kit_${k.id}_${mode}.webp 960w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" width="960" height="1200" alt="${mode === "day" ? `Лампа «${esc(k.ru)}»: плафон ${shade.ru}, основание ${base.ru}` : `Лампа «${esc(k.ru)}» включена`}" loading="lazy" decoding="async">`;
       return `<article class="card kit reveal" id="kit-${k.id}" data-kit="${k.id}" style="--d:${(i % 4) * 70}ms">
   <div class="kit-media">${img("day")}${img("night")}<span class="label kit-idx">${String(i + 1).padStart(2, "0")}</span>
-    <button class="kit-light label" type="button" aria-pressed="false">☼ Включить</button></div>
+    <button class="kit-light label" type="button" aria-pressed="false">☼ Зажечь</button></div>
   <div class="kit-body">
     <div class="kit-title"><h3>${esc(k.ru)}</h3><span class="label">${esc(k.name)}</span></div>
     <p class="kit-forms">${shade.ru} + ${base.ru}</p>
