@@ -76,6 +76,28 @@
       </div>
     </div>
     <div class="grid kits"><!--#kits--></div>
+    <div class="overlay kit-overlay" data-kit-close></div>
+    <div class="modal part-modal kit-modal" role="dialog" aria-modal="true" aria-labelledby="km-title">
+      <div class="pm-view" id="km-view"><canvas id="kit-canvas" aria-label="Лампа в 3D"></canvas><p class="label pm-hint">Перетащите, чтобы повернуть</p>
+        <button type="button" class="label pm-tool light-toggle" id="km-light" aria-pressed="false">☼ Зажечь</button></div>
+      <div class="pm-info">
+        <div class="pm-top"><span class="label" id="km-kind"></span><button class="close" type="button" data-kit-close>Закрыть ✕</button></div>
+        <h2 id="km-title"></h2>
+        <p class="kit-forms pm-sub" id="km-forms"></p>
+        <ul class="kit-colors" id="km-colors"></ul>
+        <p class="kit-note" id="km-note"></p>
+        <dl class="kit-spec" id="km-spec"></dl>
+        <p class="pm-fit">Любую деталь комплекта можно заменить: откройте его в конструкторе и поменяйте форму или цвет плафона, основания и цоколя.</p>
+        <div class="pm-buy">
+          <div class="qty"><button type="button" id="km-minus" aria-label="Меньше">−</button><span class="num" id="km-qty">1</span><button type="button" id="km-plus" aria-label="Больше">+</button></div>
+          <span class="price num" id="km-price"></span>
+        </div>
+        <div class="pm-actions">
+          <a class="btn" id="km-edit" href="/build">Изменить в конструкторе</a>
+          <button class="btn solid" type="button" id="km-add" style="flex:1">В корзину</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============================================================ constructor promo -->

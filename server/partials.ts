@@ -61,18 +61,17 @@ export function kitCards() {
       const base = catalog.bases[k.base as keyof typeof catalog.bases];
       const height = Math.round(b.bottom + b.height + p.height);
       const grams = Math.round(shade.grams + base.grams);
-      const hours = nf(shade.hours + base.hours, 1);
       const img = (mode: string) =>
         `<img class="${mode}" src="/img/kit_${k.id}_${mode}-480.webp" srcset="/img/kit_${k.id}_${mode}-480.webp 480w, /img/kit_${k.id}_${mode}.webp 960w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" width="960" height="1200" alt="${mode === "day" ? `Лампа «${esc(k.ru)}»: плафон ${shade.ru}, основание ${base.ru}` : `Лампа «${esc(k.ru)}» включена`}" loading="lazy" decoding="async">`;
       return `<article class="card kit reveal" id="kit-${k.id}" data-kit="${k.id}" style="--d:${(i % 4) * 70}ms">
-  <div class="kit-media">${img("day")}${img("night")}<span class="label kit-idx">${String(i + 1).padStart(2, "0")}</span>
+  <div class="kit-media" role="button" tabindex="0" aria-label="«${esc(k.ru)}»: подробнее" data-open-kit>${img("day")}${img("night")}<span class="label kit-idx">${String(i + 1).padStart(2, "0")}</span>
     <button class="kit-light label" type="button" aria-pressed="false">☼ Зажечь</button></div>
   <div class="kit-body">
     <div class="kit-title"><h3>${esc(k.ru)}</h3><span class="label">${esc(k.name)}</span></div>
     <p class="kit-forms">${shade.ru} + ${base.ru}</p>
     <ul class="kit-colors">${swatches([k.colors.shade, k.colors.base, k.colors.plinth], ["Плафон", "Основание", "Цоколь"])}</ul>
     <p class="kit-note">${esc(k.note)}</p>
-    <dl class="kit-spec"><div><dt>Высота</dt><dd class="num">${height} мм</dd></div><div><dt>⌀ плафона</dt><dd class="num">${Math.round(p.diameter)} мм</dd></div><div><dt>Вес</dt><dd class="num">${grams} г</dd></div><div><dt>Печать</dt><dd class="num">${hours} ч</dd></div></dl>
+    <dl class="kit-spec"><div><dt>Высота</dt><dd class="num">${height} мм</dd></div><div><dt>⌀ плафона</dt><dd class="num">${Math.round(p.diameter)} мм</dd></div><div><dt>Вес</dt><dd class="num">${grams} г</dd></div><div><dt>Патрон</dt><dd>E27</dd></div></dl>
     <div class="kit-buy"><span class="price num">${money(catalog.prices.kit)}</span>
       <a class="btn small" href="/build?kit=${k.id}" data-scramble><span class="s">Изменить</span></a>
       <button class="btn small solid" type="button" data-add-kit="${k.id}" data-scramble><span class="s">В корзину</span></button></div>

@@ -72,7 +72,7 @@
 @media (max-width: 640px) { .grid.kits { grid-template-columns: 1fr; } }
 .kit { transition-delay: var(--d, 0ms); scroll-margin-top: calc(var(--header) + 20px); }
 .kit:target { outline: 1px solid var(--ink); outline-offset: -1px; }
-.kit-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); transition: background 0.6s; }
+.kit-media { cursor: pointer; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); transition: background 0.6s; }
 .kit-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s var(--ease), transform 1.2s var(--ease); }
 .kit-media .night { opacity: 0; }
 .kit.lit .kit-media { background: var(--night); }

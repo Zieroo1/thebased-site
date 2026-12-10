@@ -1,8 +1,9 @@
 import "./styles.css";
 import "./home.css";
 import { cart } from "./lib/cart";
-import { KITS, LOCK_TURN, PROFILES, BASE_META, SHADES, BASES } from "./lib/catalog";
-import { initChrome, toast } from "./lib/ui";
+import { BASES, BASE_META, KITS, LOCK_TURN, PART_RU, PRICES, PROFILES, SHADES, lampSpecs, money, swatch, url } from "./lib/catalog";
+import type { LampView } from "./lib/lamp3d";
+import { esc, initChrome, toast } from "./lib/ui";
 
 initChrome();
 
@@ -38,6 +39,92 @@ kitsLight.addEventListener("click", () => {
   cards.forEach((c) => setLit(c, on));
 });
 cards.forEach((c) => setLit(c, false));
+
+// ---------------------------------------------------------------- kit window (same layout as the parts catalogue)
+const km = document.querySelector<HTMLElement>(".kit-modal")!;
+const kmOverlay = document.querySelector<HTMLElement>(".kit-overlay")!;
+const kmView = document.querySelector<HTMLElement>("#km-view")!;
+const kmLight = document.querySelector<HTMLButtonElement>("#km-light")!;
+const $k = <T extends HTMLElement = HTMLElement>(id: string) => document.querySelector<T>(`#${id}`)!;
+let kmLamp: LampView | undefined;
+let kmKit: (typeof KITS)[number] | undefined;
+let kmQty = 1;
+
+function kmSync() {
+  $k("km-qty").textContent = String(kmQty);
+  $k("km-price").textContent = money(PRICES.kit * kmQty);
+}
+
+function kmSetLit(on: boolean) {
+  kmView.classList.toggle("lit", on);
+  kmLight.setAttribute("aria-pressed", String(on));
+  kmLight.textContent = on ? "☾ Погасить" : "☼ Зажечь";
+  kmLamp?.setLit(on);
+}
+
+async function openKit(id: string) {
+  const k = KITS.find((x) => x.id === id)!;
+  const s = lampSpecs(k.shade, k.base);
+  kmKit = k;
+  kmQty = 1;
+  $k("km-kind").textContent = `Комплект · ${money(PRICES.kit)}`;
+  $k("km-title").textContent = `«${k.ru}»`;
+  $k("km-forms").textContent = `${SHADES[k.shade].ru} + ${BASES[k.base].ru}`;
+  $k("km-colors").innerHTML = (["shade", "base", "plinth"] as const)
+    .map((p) => {
+      const c = swatch(k.colors[p]);
+      return `<li><i class="sw" style="background:${c.hex}"></i><span>${PART_RU[p]}</span><b>${esc(c.ru)}</b><em>${c.en} · ${c.code}</em></li>`;
+    })
+    .join("");
+  $k("km-note").textContent = k.note;
+  $k("km-spec").innerHTML = [
+    ["Высота", `${s.height} мм`], ["Ширина", `${s.diameter} мм`], ["⌀ цоколя", `${s.footprint} мм`],
+    ["Вес", `${s.grams} г`], ["Патрон", "E27"], ["Лампочка", "LED A60 ≤ 8 Вт"],
+  ].map(([a, b]) => `<div><dt>${a}</dt><dd class="num">${b}</dd></div>`).join("");
+  $k<HTMLAnchorElement>("km-edit").href = url(`build?kit=${k.id}`);
+  kmSync();
+  kmOverlay.classList.add("open");
+  km.classList.add("open");
+  document.documentElement.style.overflow = "hidden";
+  history.replaceState(null, "", `#kit-${k.id}`);
+  if (!document.documentElement.classList.contains("webgl")) return;
+  const { LampView } = await import("./lib/lamp3d");            // lazy chunk, shared with the hero
+  kmLamp?.dispose();
+  kmLamp = new LampView($k<HTMLCanvasElement>("kit-canvas"), { orbit: true, autoRotate: 0.3, frame: { pad: 1.25 } });
+  kmSetLit(false);
+  await kmLamp.set({ shade: k.shade, base: k.base, colors: k.colors });
+  $k("km-add").focus();
+}
+
+function closeKit() {
+  kmOverlay.classList.remove("open");
+  km.classList.remove("open");
+  document.documentElement.style.overflow = "";
+  kmLamp?.dispose();
+  kmLamp = undefined;
+}
+
+kitsGrid.addEventListener("click", (e) => {
+  const t = e.target as HTMLElement;
+  if (t.closest("a, button")) return;                            // card buttons keep their own action
+  const card = t.closest<HTMLElement>(".kit");
+  if (card) void openKit(card.dataset.kit!);
+});
+kitsGrid.addEventListener("keydown", (e) => {
+  const media = (e.target as HTMLElement).closest<HTMLElement>("[data-open-kit]");
+  if (media && (e.key === "Enter" || e.key === " ")) e.preventDefault(), void openKit(media.closest<HTMLElement>(".kit")!.dataset.kit!);
+});
+document.querySelectorAll("[data-kit-close]").forEach((el) => el.addEventListener("click", closeKit));
+document.addEventListener("keydown", (e) => e.key === "Escape" && km.classList.contains("open") && closeKit());
+kmLight.addEventListener("click", () => kmSetLit(!kmView.classList.contains("lit")));
+$k("km-minus").addEventListener("click", () => ((kmQty = Math.max(1, kmQty - 1)), kmSync()));
+$k("km-plus").addEventListener("click", () => ((kmQty = Math.min(20, kmQty + 1)), kmSync()));
+$k("km-add").addEventListener("click", () => {
+  if (!kmKit) return;
+  cart.add({ type: "kit", id: kmKit.id, qty: kmQty });
+  toast(`«${kmKit.ru}» в корзине`);
+  closeKit();
+});
 
 // ---------------------------------------------------------------- hero
 const hero = document.querySelector<HTMLElement>("#hero")!;
