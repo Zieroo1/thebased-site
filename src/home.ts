@@ -93,7 +93,7 @@ async function openKit(id: string) {
   kmLamp = new LampView($k<HTMLCanvasElement>("kit-canvas"), { orbit: true, autoRotate: 0.3, frame: { pad: 1.25 } });
   kmSetLit(false);
   await kmLamp.set({ shade: k.shade, base: k.base, colors: k.colors });
-  $k("km-add").focus();
+  $k("km-add").focus({ preventScroll: true });
 }
 
 function closeKit() {

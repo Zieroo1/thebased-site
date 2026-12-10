@@ -78,7 +78,7 @@ async function open(kind: Kind, shape: string) {
   syncModal();
   await view.set({ shade: kind === "shade" ? shape : "puff", base: kind === "base" ? shape : "drum", colors: current.colors });
   syncModal();
-  $<HTMLButtonElement>("#pm-add").focus();
+  $<HTMLButtonElement>("#pm-add").focus({ preventScroll: true });
 }
 
 function close() {

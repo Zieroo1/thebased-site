@@ -282,7 +282,9 @@ p { margin: 0; }
 .pm-tool { position: absolute; right: 16px; bottom: 12px; padding: 6px 4px; z-index: 1; }
 .pm-view.lit .pm-tool { color: var(--night-muted); }
 .pm-sub { margin-top: -8px; }
-.pm-actions { display: flex; gap: 10px; align-items: center; }
+.pm-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pm-actions .btn { flex: 1 1 auto; }
+.part-modal > * { min-width: 0; }
 .pm-info { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 18px; }
 .pm-top { display: flex; justify-content: space-between; align-items: center; }
 .pm-info h2 { font-size: clamp(30px, 3.6vw, 48px); }
