@@ -39,7 +39,6 @@ export function lampSpecs(shade: string, base: string) {
     diameter: Math.round(Math.max(p.diameter, b.diameter)),
     footprint: Math.round(b.bottom_d),
     grams: Math.round(SHADES[shade].grams + BASES[base].grams),
-    hours: Math.round((SHADES[shade].hours + BASES[base].hours) * 10) / 10,
     // Tall shades on narrow plinths tip easily (assembly notes: tower + column, 410 mm on ⌀88 mm).
     tippy: (seat + p.height) / b.bottom_d > 3.6,
   };

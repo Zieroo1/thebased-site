@@ -77,7 +77,7 @@ function sync(opts: { geometry?: boolean } = {}) {
   $("#vp-dims").innerHTML = `H ${s.height} мм<br>⌀ ${s.diameter} мм<br>${s.grams} г`;
   $("#specs").innerHTML = [
     ["Высота", `${s.height} мм`], ["Ширина", `${s.diameter} мм`], ["Цоколь", `⌀${s.footprint} мм`], ["Вес", `${s.grams} г`],
-    ["Печать", `${s.hours.toString().replace(".", ",")} ч`], ["Патрон", "E27, LED ≤ 8 Вт"],
+    ["Патрон", "E27, LED ≤ 8 Вт"],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join("");
   $("#warn").hidden = !s.tippy;
   $("#price").textContent = money(PRICES.custom);
