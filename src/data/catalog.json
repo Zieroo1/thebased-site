@@ -21,7 +21,7 @@
     "duo":    { "name": "Duo",    "ru": "Дуо",      "about": "Две булочки",            "hours": 9.64,  "grams": 175.0 }
   },
   "kits": [
-    { "id": "snowdrift", "name": "Snowdrift", "ru": "Сугроб",  "shade": "bell",  "base": "bun",    "colors": { "shade": "11601", "base": "11100", "plinth": "11103" },
+    { "id": "snowdrift", "name": "Snowdrift", "ru": "Сугроб",  "shade": "bell",  "base": "bun",    "colors": { "shade": "11601", "base": "11100", "plinth": "11100" },
       "note": "Ледяной колокол на снежной булочке: голубые ярусы расширяются кверху, основание и цоколь белые, как снег." },
     { "id": "matcha",    "name": "Matcha",    "ru": "Матча",   "shade": "trio",  "base": "bun",    "colors": { "shade": "11502", "base": "11501", "plinth": "11103" },
       "note": "Три подушки цвета зелёного чая на тёмной булочке и костяном цоколе." },
