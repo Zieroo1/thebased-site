@@ -18,17 +18,26 @@ kitsGrid.addEventListener("click", (e) => {
     return;
   }
   const light = t.closest<HTMLButtonElement>(".kit-light");
-  if (light) {
-    const card = light.closest(".kit")!;
-    light.setAttribute("aria-pressed", String(card.classList.toggle("lit")));
-  }
+  if (light) setLit(light.closest<HTMLElement>(".kit")!, !light.closest(".kit")!.classList.contains("lit"));
 });
+
+// One state: each card is lit or not. Every label says what clicking it will do, derived from that state.
 const kitsLight = document.querySelector<HTMLButtonElement>("#kits-light")!;
+const cards = [...kitsGrid.querySelectorAll<HTMLElement>(".kit")];
+function setLit(card: HTMLElement, on: boolean) {
+  card.classList.toggle("lit", on);
+  const btn = card.querySelector<HTMLButtonElement>(".kit-light")!;
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? "☾ Выключить" : "☼ Включить";
+  const all = cards.every((c) => c.classList.contains("lit"));
+  kitsLight.setAttribute("aria-pressed", String(all));
+  kitsLight.textContent = all ? "☾ Выключить свет во всех лампах" : "☼ Включить свет во всех лампах";
+}
 kitsLight.addEventListener("click", () => {
-  const on = kitsGrid.classList.toggle("all-lit");
-  kitsLight.setAttribute("aria-pressed", String(on));
-  kitsLight.textContent = on ? "☾ Выключить свет" : "☼ Включить свет во всех лампах";
+  const on = !cards.every((c) => c.classList.contains("lit"));
+  cards.forEach((c) => setLit(c, on));
 });
+cards.forEach((c) => setLit(c, false));
 
 // ---------------------------------------------------------------- hero
 const hero = document.querySelector<HTMLElement>("#hero")!;
