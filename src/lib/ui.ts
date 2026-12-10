@@ -41,18 +41,28 @@ const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = docu
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 // ---------------------------------------------------------------- text scramble (hover on [data-scramble])
-const GLYPHS = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ0123456789/\\_-+*#";
+// Only Cyrillic capitals: the labels are Cyrillic, so these glyphs come from the font file already loaded. Latin, digits
+// or symbols would fetch another subset and render in a fallback font of different width while it loads.
+const GLYPHS = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ";
+const WHITESPACE = /\s/;
 export function scramble(el: HTMLElement, text = el.dataset.text ?? el.textContent ?? "") {
   el.dataset.text = text;
+  if (el.dataset.scrambling) return;
+  el.dataset.scrambling = "1";
+  // hold the width for the whole effect: the button never resizes, whatever the glyphs measure
+  const width = el.getBoundingClientRect().width;
+  Object.assign(el.style, { display: "inline-block", width: `${width}px`, whiteSpace: "nowrap", overflow: "hidden", verticalAlign: "bottom" });
   const start = performance.now();
   const dur = Math.min(600, 180 + text.length * 22);
   const step = (now: number) => {
     const t = Math.min(1, (now - start) / dur);
     const fixed = Math.floor(t * text.length);
     let out = text.slice(0, fixed);
-    for (let i = fixed; i < text.length; i++) out += text[i] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    for (let i = fixed; i < text.length; i++) out += WHITESPACE.test(text[i]) ? text[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
     el.textContent = out;
-    if (t < 1) requestAnimationFrame(step);
+    if (t < 1) return void requestAnimationFrame(step);
+    Object.assign(el.style, { display: "", width: "", whiteSpace: "", overflow: "", verticalAlign: "" });
+    delete el.dataset.scrambling;
   };
   requestAnimationFrame(step);
 }
