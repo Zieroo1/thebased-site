@@ -140,6 +140,7 @@ interface ShadeUniforms {
   uTop: { value: number };
   uLit: { value: number };
   uTrans: { value: number };
+  uSolid: { value: number };       // glow of the solid foot and rim bands, which have no slits
   uGlow: { value: THREE.Color };
   uWeave: { value: THREE.Texture };
   uFootprint: { value: number };   // internal pixels per displayed pixel (supersampling factor)
@@ -152,6 +153,7 @@ function shadeMaterial(): { mat: THREE.MeshPhysicalMaterial; u: ShadeUniforms } 
     uTop: { value: 120 },
     uLit: { value: 0 },
     uTrans: { value: 0 },
+    uSolid: { value: 0 },
     uGlow: { value: new THREE.Color(1.0, 0.7, 0.42) },        // = bulb colour of the Cycles renders
     uWeave: { value: WEAVE },
     uFootprint: { value: 1 },
@@ -172,7 +174,7 @@ function shadeMaterial(): { mat: THREE.MeshPhysicalMaterial; u: ShadeUniforms } 
         "#include <common>",
         `#include <common>
         varying vec3 vObj; varying vec3 vNObj; varying vec3 vTanA;
-        uniform float uWaves; uniform float uTop; uniform float uLit; uniform float uTrans; uniform vec3 uGlow;
+        uniform float uWaves; uniform float uTop; uniform float uLit; uniform float uTrans; uniform float uSolid; uniform vec3 uGlow;
         uniform sampler2D uWeave; uniform float uFootprint;`,
       )
       .replace(
@@ -222,6 +224,10 @@ function shadeMaterial(): { mat: THREE.MeshPhysicalMaterial; u: ShadeUniforms } 
         totalEmissiveRadiance += uLit * (
             uGlow * wSlotGlow * 3.0 * wIrr
           + uGlow * mix(vec3(1.0), diffuseColor.rgb * 1.6, 0.95) * uTrans * 1.8 * wIrr * (0.15 + 0.85 * wCos)
+          // the solid foot and rim have no slits: without this, on mid and dark shades they stay unlit next to the
+          // glowing weave and read as a black outline. Light diffused through the wall, tinted by the pigment.
+          + uGlow * mix(vec3(1.0), diffuseColor.rgb * 1.6, 0.9) * uSolid * (1.0 - woven) * step(abs(normalize(vNObj).y), 0.8)
+              * wIrr * (0.15 + 0.85 * wCos)
           + uGlow * diffuseColor.rgb * 0.9 * wIrr * wCosIn);`,
       );
   };
@@ -593,6 +599,8 @@ export class LampView {
     (this.shadeMesh.material as THREE.MeshPhysicalMaterial).sheenColor.copy(shadeCol).multiplyScalar(1.2).addScalar(0.07);
     // a 0.55 mm wall of light matte PLA glows through; dark pigments stay opaque (light only through the slots)
     this.shadeU.uTrans.value = 0.55 * THREE.MathUtils.smoothstep(lum(shadeCol), 0.06, 0.5);
+    // Charcoal stays nearly opaque; anything lighter lets enough through that the bands match the weave's tone
+    this.shadeU.uSolid.value = 0.6 * THREE.MathUtils.smoothstep(lum(shadeCol), 0.02, 0.2);
     for (const [mesh, code] of [[this.baseMesh, c.base], [this.plinthMesh, c.plinth]] as const) {
       const m = mesh.material as THREE.MeshPhysicalMaterial;
       albedo(code, m.color);
