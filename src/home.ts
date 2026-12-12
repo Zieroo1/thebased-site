@@ -19,26 +19,64 @@ kitsGrid.addEventListener("click", (e) => {
     return;
   }
   const light = t.closest<HTMLButtonElement>(".kit-light");
-  if (light) setLit(light.closest<HTMLElement>(".kit")!, !light.closest(".kit")!.classList.contains("lit"));
+  if (!light) return;
+  const s = state.get(light.closest<HTMLElement>(".kit")!)!;
+  if (s.pinned) {
+    // "Погасить" must darken the photo now, even with the pointer still on the card.
+    s.pinned = false;
+    s.hushed = s.hover;
+  } else {
+    s.pinned = true;
+    s.hushed = false;
+  }
+  render();
 });
 
-// One state: each card is lit or not. Every label says what clicking it will do, derived from that state.
+// A card is lit when switched on, or while a mouse is over it (until "Погасить" hushes that hover).
+// Labels are derived from what is on screen, so a lit photo never offers "Зажечь".
+type KitLight = { pinned: boolean; hover: boolean; hushed: boolean };
 const kitsLight = document.querySelector<HTMLButtonElement>("#kits-light")!;
 const cards = [...kitsGrid.querySelectorAll<HTMLElement>(".kit")];
-function setLit(card: HTMLElement, on: boolean) {
-  card.classList.toggle("lit", on);
-  const btn = card.querySelector<HTMLButtonElement>(".kit-light")!;
-  btn.setAttribute("aria-pressed", String(on));
-  btn.textContent = on ? "☾ Погасить" : "☼ Зажечь";
-  const all = cards.every((c) => c.classList.contains("lit"));
+const state = new Map<HTMLElement, KitLight>(cards.map((c) => [c, { pinned: false, hover: false, hushed: false }]));
+const isLit = (s: KitLight) => s.pinned || (s.hover && !s.hushed);
+
+function render() {
+  for (const [card, s] of state) {
+    const on = isLit(s);
+    card.classList.toggle("lit", on);
+    const btn = card.querySelector<HTMLButtonElement>(".kit-light")!;
+    btn.setAttribute("aria-pressed", String(s.pinned));
+    btn.textContent = s.pinned ? "☾ Погасить" : on ? "☼ Не гасить" : "☼ Зажечь";
+  }
+  const all = [...state.values()].every(isLit);
   kitsLight.setAttribute("aria-pressed", String(all));
   kitsLight.textContent = all ? "☾ Погасить все лампы" : "☼ Зажечь все лампы";
 }
+
 kitsLight.addEventListener("click", () => {
-  const on = !cards.every((c) => c.classList.contains("lit"));
-  cards.forEach((c) => setLit(c, on));
+  const on = ![...state.values()].every(isLit);
+  for (const s of state.values()) {
+    s.pinned = on;
+    s.hushed = !on && s.hover;
+  }
+  render();
 });
-cards.forEach((c) => setLit(c, false));
+
+for (const [card, s] of state) {
+  // Mouse only: a tap on a phone would otherwise light the card and leave it lit.
+  card.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    s.hover = true;
+    render();
+  });
+  card.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    s.hover = false;
+    s.hushed = false;
+    render();
+  });
+}
+render();
 
 // ---------------------------------------------------------------- kit window (same layout as the parts catalogue)
 const km = document.querySelector<HTMLElement>(".kit-modal")!;
